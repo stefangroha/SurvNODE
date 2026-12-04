@@ -7,3 +7,10 @@ gif
 *.pyc
 examples
 SurvNODE/metabric.ipynb
+.venv*/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/

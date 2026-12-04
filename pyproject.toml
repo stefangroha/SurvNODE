@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "survnode"
+version = "0.3.0"
+description = "Neural ordinary differential equations for multistate survival modelling"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["torch>=2.0", "torchdiffeq>=0.2.3,<0.3", "numpy>=1.23"]
+
+[project.optional-dependencies]
+tabular = ["pandas>=2.0"]
+dev = ["pytest>=7", "ruff", "build", "pandas>=2.0"]
+notebooks = ["pandas", "matplotlib", "tqdm", "lifelines", "pycox", "umap-learn", "seaborn", "scikit-learn", "jupyter"]
+
+[project.urls]
+Paper = "https://arxiv.org/abs/2006.04893"
+
+[tool.setuptools]
+packages = ["SurvNODE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["*.ipynb"]
+
+[tool.ruff.lint.per-file-ignores]
+# These import paths are part of the original public API.
+"SurvNODE/{EarlyStopping,SurvNODE,SurvNODE_x,SurvNODE_variational,__init__}.py" = ["N999"]
